@@ -3,7 +3,7 @@ import { BooksAppModule } from './books-app.module'
 import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 
 async function bootstrap() {
-  const port = parseInt(process.env.BOOKS_PORT || '3002', 10)
+  const port = parseInt(process.env.BOOKS_CLIENT_PORT || '3002', 10)
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(BooksAppModule, {
     transport: Transport.TCP,
     options: {

@@ -10,11 +10,12 @@ import { map, Observable } from 'rxjs'
 import { BooksRepository } from './books.repository'
 import { BookDto } from './dto/book.dto'
 import { UpdateBookDto } from './dto/update-book.dto'
+import { BOOKS_CLIENT } from '../constants'
 
 @Injectable()
 export class BooksService {
   constructor(
-    @Inject('BOOKS_CLIENT') private readonly booksClient: ClientProxy,
+    @Inject(BOOKS_CLIENT) private readonly booksClient: ClientProxy,
     private readonly booksRepository: BooksRepository,
   ) {}
 

@@ -3,7 +3,7 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 import { UsersModule } from './users.module'
 
 async function bootstrap() {
-  const port = parseInt(process.env.USERS_PORT || '3001', 10)
+  const port = parseInt(process.env.USERS_CLIENT_PORT || '3001', 10)
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(UsersModule, {
     transport: Transport.TCP,
     options: {
