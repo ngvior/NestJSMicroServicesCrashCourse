@@ -1,5 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
-import { BookstoreApiGatewayService } from './bookstore-api-gateway.service';
+import { Controller, Get } from '@nestjs/common'
+import { BookstoreApiGatewayService } from './bookstore-api-gateway.service'
 
 @Controller()
 export class BookstoreApiGatewayController {
@@ -7,6 +7,6 @@ export class BookstoreApiGatewayController {
 
   @Get()
   getHello(): string {
-    return this.bookstoreApiGatewayService.getHello();
+    return this.bookstoreApiGatewayService.getHello()
   }
 }

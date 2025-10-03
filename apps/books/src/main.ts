@@ -1,8 +1,16 @@
-import { NestFactory } from '@nestjs/core';
-import { BooksModule } from './books.module';
+import { NestFactory } from '@nestjs/core'
+import { BooksAppModule } from './books-app.module'
+import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 
 async function bootstrap() {
-  const app = await NestFactory.create(BooksModule);
-  await app.listen(process.env.port ?? 3000);
+  const port = parseInt(process.env.BOOKS_PORT || '3002', 10)
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(BooksAppModule, {
+    transport: Transport.TCP,
+    options: {
+      port: port,
+    },
+  })
+  await app.listen()
+  console.log(`📚 Books microservice running on port ${port}`)
 }
-bootstrap();
+bootstrap()

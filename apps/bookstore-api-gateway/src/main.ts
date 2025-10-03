@@ -1,8 +1,12 @@
-import { NestFactory } from '@nestjs/core';
-import { BookstoreApiGatewayModule } from './bookstore-api-gateway.module';
+import { NestFactory } from '@nestjs/core'
+import { BookstoreApiGatewayModule } from './bookstore-api-gateway.module'
+import { ConfigService } from '@nestjs/config'
 
 async function bootstrap() {
-  const app = await NestFactory.create(BookstoreApiGatewayModule);
-  await app.listen(process.env.port ?? 3000);
+  const app = await NestFactory.create(BookstoreApiGatewayModule)
+  const configService = app.get(ConfigService)
+  const port = configService.get<number>('PORT', 3000)
+  await app.listen(port)
+  console.log(`🚀 Gateway corriendo en: ${await app.getUrl()}`)
 }
-bootstrap();
+bootstrap()

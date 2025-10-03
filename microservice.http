@@ -1,0 +1,5 @@
+### Users findall
+GET http://localhost:3000/users/all
+
+### Books findall
+GET http://localhost:3000/books
